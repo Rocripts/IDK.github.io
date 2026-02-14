@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protect a Garden - Roblox Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .language-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .language-dropdown {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .language-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .language-option {
+            padding: 12px 25px;
+            color: #667eea;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+
+        .language-option:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .language-option.active {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #fff, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .play-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            margin-right: 15px;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .discord-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(45deg, #5865F2, #7289da);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .creator-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .creator-section h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .creator-name {
+            font-size: 1.8em;
+            color: #00d2ff;
+            font-weight: bold;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <button class="language-btn" onclick="toggleLanguage()">
+            <span id="currentLang">🌐 English</span>
+        </button>
+        <div class="language-dropdown" id="langDropdown">
+            <div class="language-option active" onclick="setLanguage('en')">🇬🇧 English</div>
+            <div class="language-option" onclick="setLanguage('id')">🇮🇩 Indonesian</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 data-en="Protect a Garden" data-id="Lindungi Kebun">Protect a Garden</h1>
+            <p class="subtitle" data-en="Defend, Harvest, Conquer!" data-id="Bertahan, Panen, Taklukkan!">Defend, Harvest, Conquer!</p>
+            <a href="https://www.roblox.com/id/games/93752059944769/Lindungi-Kebun" target="_blank" class="play-btn" data-en="▶ Play Now on Roblox" data-id="▶ Main Sekarang di Roblox">▶ Play Now on Roblox</a>
+            <a href="https://discord.gg/hKf9HPn4C5" target="_blank" class="discord-btn" data-en="💬 Join Discord" data-id="💬 Gabung Discord">💬 Join Discord</a>
+        </header>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 data-en="Protect Your Garden" data-id="Lindungi Kebunmu">Protect Your Garden</h3>
+                <p data-en="Defend your precious garden from waves of enemies and keep your crops safe!" data-id="Pertahankan kebun berhargamu dari gelombang musuh dan jaga tanaman tetap aman!">Defend your precious garden from waves of enemies and keep your crops safe!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3 data-en="Earn Money" data-id="Dapatkan Uang">Earn Money</h3>
+                <p data-en="Harvest and sell fruits from your crops to earn money and expand your farming empire!" data-id="Panen dan jual buah dari tanamanmu untuk mendapat uang dan perluas kerajaan pertanianmu!">Harvest and sell fruits from your crops to earn money and expand your farming empire!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚔️</div>
+                <h3 data-en="Upgrade Equipment" data-id="Tingkatkan Peralatan">Upgrade Equipment</h3>
+                <p data-en="Get stronger equipment and become an unstoppable force in the garden!" data-id="Dapatkan peralatan yang lebih kuat dan menjadi kekuatan tak terbendung di kebun!">Get stronger equipment and become an unstoppable force in the garden!</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 data-en="Battle NPCs" data-id="Lawan NPC">Battle NPCs</h3>
+                <p data-en="Fight and defeat challenging NPCs to prove your strength and earn epic rewards!" data-id="Lawan dan kalahkan NPC yang menantang untuk buktikan kekuatanmu dan dapatkan hadiah epik!">Fight and defeat challenging NPCs to prove your strength and earn epic rewards!</p>
+            </div>
+        </div>
+
+        <div class="creator-section">
+            <h2 data-en="Created By" data-id="Dibuat Oleh">Created By</h2>
+            <p class="creator-name">dahlahnyrahgua</p>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'en';
+
+        function toggleLanguage() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            const elements = document.querySelectorAll('[data-en]');
+            
+            elements.forEach(element => {
+                if (lang === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                } else if (lang === 'id') {
+                    element.textContent = element.getAttribute('data-id');
+                }
+            });
+
+            // Update language button
+            document.getElementById('currentLang').textContent = lang === 'en' ? '🌐 English' : '🌐 Indonesian';
+            
+            // Update active state
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Close dropdown
+            document.getElementById('langDropdown').classList.remove('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const selector = document.querySelector('.language-selector');
+            const dropdown = document.getElementById('langDropdown');
+            
+            if (!selector.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
